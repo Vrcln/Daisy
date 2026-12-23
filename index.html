@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>143 • A daisy for you</title>
+<meta name="description" content="A 28-second vertical film: one daisy, written entirely in “I love you” in 143 languages.">
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #05010a; overflow: hidden; }
+  body { display: grid; place-items: center; }
+  #stage { height: 100vh; height: 100dvh; max-width: 100vw; aspect-ratio: 1080 / 1920; object-fit: contain; display: block; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; background: #05010a; }
+  #status { position: fixed; inset: auto 0 12% 0; text-align: center; color: #d9b8ff; font: italic 22px "Instrument Serif", Georgia, serif; letter-spacing: .04em; transition: opacity .4s; pointer-events: none; }
+  body.explore #stage { cursor: grab; } body.explore #stage:active { cursor: grabbing; }
+  #sound { position: fixed; top: max(12px, env(safe-area-inset-top)); right: max(12px, env(safe-area-inset-right)); z-index: 3; display: flex; align-items: center; gap: .5em;
+    padding: .42em .9em .46em; border-radius: 999px; border: 1px solid rgba(200,162,255,.35); background: rgba(14,6,26,.55); color: #d9b8ff; cursor: pointer;
+    font: italic 17px "Instrument Serif", Georgia, serif; letter-spacing: .03em; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); opacity: .7; transition: opacity .3s, border-color .3s; }
+  #sound:hover, #sound:focus-visible { opacity: 1; outline: none; border-color: rgba(217,184,255,.8); }
+  #sound i { font-style: normal; font-size: 1.05em; } #sound[data-state="wait"] { animation: nudge 2.4s ease-in-out infinite; } #sound[data-state="off"] { opacity: .5; text-decoration: line-through; text-decoration-color: rgba(217,184,255,.5); }
+  @keyframes nudge { 50% { opacity: 1; border-color: rgba(217,184,255,.9); } }
+  #hint { position: fixed; left: 0; right: 0; bottom: max(22px, env(safe-area-inset-bottom)); z-index: 2; text-align: center; padding: 0 24px; pointer-events: none; opacity: 0; transition: opacity 1s;
+    color: #e6d3ff; font: italic 19px/1.45 "Instrument Serif", Georgia, serif; letter-spacing: .03em; text-shadow: 0 0 14px rgba(155,93,229,.8), 0 0 3px #05010a; }
+  #hint.show { opacity: .95; } #hint b { font-weight: 400; color: #ffd36e; }
+  @media (prefers-reduced-motion: reduce) { #sound[data-state="wait"] { animation: none; } }
+  noscript { color: #d9b8ff; font: 18px Georgia, serif; position: fixed; inset: 40% 10% auto; text-align: center; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1080" height="1920" role="img" aria-label="A daisy made entirely of the words I love you in 143 languages. During the film tap, Space or Enter pauses; afterwards drag to orbit, scroll or pinch to zoom, Space to replay."></canvas>
+<button id="sound" type="button" aria-pressed="true" aria-label="Toggle background music (M)" data-state="wait"><i aria-hidden="true">♪</i><span>tap for sound</span></button>
+<div id="hint" role="status">drag to look around · scroll or pinch to zoom · right-drag or two fingers to move<br>double-tap to read <b>Pragati</b> · Space to replay</div>
+<div id="status" role="status" aria-live="polite">Loading…</div>
+<noscript>Please enable JavaScript to see the daisy.</noscript>
+<script src="fonts/families.js"></script>
+<script src="phrases.js"></script>
+<script src="atlas.js"></script>
+<script src="scene.js"></script>
+<script src="gl.js"></script>
+<script src="overlay.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
