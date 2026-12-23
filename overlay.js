@@ -94,7 +94,7 @@
     const d = ctx.createRadialGradient(cx, cy, 0, cx, cy, 40); d.addColorStop(0, '#ffd9a3'); d.addColorStop(1, 'rgba(255,170,120,0.2)');
     ctx.fillStyle = '#2a1204'; ctx.beginPath(); ctx.arc(cx, cy, 58, 0, 7); ctx.fill();
     ctx.fillStyle = '#ffcf5a'; ctx.shadowColor = 'rgba(255,170,40,0.8)'; ctx.shadowBlur = 14;
-    ctx.font = 'italic 400 40px "Instrument Serif", Georgia, serif'; ctx.fillText('Pragati', cx, cy); ctx.shadowBlur = 0;
+    ctx.font = 'italic 400 40px "Instrument Serif", Georgia, serif'; ctx.fillText('Panda', cx, cy); ctx.shadowBlur = 0;
     drawTitle(ctx, 1.5);
   }
 
