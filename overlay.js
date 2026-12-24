@@ -35,7 +35,7 @@
     ctx.font = '400 58px "Instrument Serif", Georgia, serif';
     draw(() => ctx.fillText('I coded you a daisy that says', W / 2, 196));
     ctx.fillStyle = '#d9b8ff'; ctx.font = 'italic 400 148px "Instrument Serif", Georgia, serif';
-    draw(() => ctx.fillText('\u201cI love you\u201d', W / 2, 338));
+    draw(() => ctx.fillText('\u201cPragati\u201d', W / 2, 338));
     ctx.fillStyle = '#f6efff'; ctx.font = '400 58px "Instrument Serif", Georgia, serif';
     draw(() => ctx.fillText('in 143 languages.', W / 2, 424));
     ctx.restore();
